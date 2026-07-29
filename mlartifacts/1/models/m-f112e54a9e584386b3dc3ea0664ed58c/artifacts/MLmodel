@@ -1,0 +1,21 @@
+artifact_path: mlflow-artifacts:/1/models/m-f112e54a9e584386b3dc3ea0664ed58c/artifacts
+flavors:
+  prophet:
+    code: null
+    data: model.pr
+    model_type: Prophet
+    prophet_version: 1.3.0
+  python_function:
+    data: model.pr
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.prophet
+    python_version: 3.13.1
+mlflow_version: 3.9.0
+model_id: m-f112e54a9e584386b3dc3ea0664ed58c
+model_size_bytes: 16925679
+model_uuid: m-f112e54a9e584386b3dc3ea0664ed58c
+prompts: null
+run_id: 88a04acdcb4a400ca28748361cda8906
+utc_time_created: '2026-07-29 20:22:45.560218'

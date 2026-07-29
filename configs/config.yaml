@@ -1,0 +1,46 @@
+project:
+  name: "mlops_stock_price_forecasting"
+  version: "1.0.0"
+
+data:
+  raw_data_path: "data/raw/Apples_stock price dataset.xlsx"
+  processed_data_path: "data/processed/cleaned_stock_data.csv"
+  engineered_data_path: "data/processed/engineered_features.csv"
+  target_column: "stock_price"
+  predictor_column: "nasdaq_index"
+  test_size_split: 0.2
+  lag_steps: [1, 2, 3, 4]
+
+mlflow:
+  experiment_name: "Stock_Price_Forecasting_Experiments"
+  tracking_uri: "http://localhost:5000"
+
+model:
+  save_path: "models/best_model.pkl"
+
+  xgb:
+    n_estimators: 150
+    max_depth: 6
+    learning_rate: 0.03
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+
+  prophet:
+    growth: "linear"
+    # changepoint_prior_scale: 0.05
+    # seasonality_prior_scale: 10.0
+    # holidays_prior_scale: 10.0
+    # seasonality_mode: "additive"
+    daily_seasonality: True
+    weekly_seasonality: True
+    yearly_seasonality: True
+
+features:
+  numerical_cols:
+    - "nasdaq_index"
+    - "sp500_index"
+    - "inflation_rate"
+    - "unemployment_rate"
+    - "interest_rate"
+    - "market_sentiment"

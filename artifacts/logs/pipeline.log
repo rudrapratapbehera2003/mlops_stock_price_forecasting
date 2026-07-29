@@ -1,0 +1,468 @@
+[2026-07-11 12:52:08] INFO [__main__:55] - Starting data ingestion process workflow...
+[2026-07-11 12:52:08] INFO [__main__:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-11 12:52:15] INFO [__main__:31] - Validating dataset structure...
+[2026-07-11 12:52:15] INFO [__main__:45] - Data successfully validated and structured. Clipped 59 empty rows.
+[2026-07-11 12:52:16] INFO [__main__:51] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-11 12:52:16] INFO [__main__:59] - Data ingestion workflow completed successfully.
+[2026-07-11 12:56:38] INFO [__main__:27] - Successfully loaded dataset from: data/processed/cleaned_stock_data.csv
+[2026-07-11 12:56:38] INFO [__main__:31] - Starting comprehensive data validation checks...
+[2026-07-11 12:56:38] INFO [__main__:51] - All validation constraints passed successfully.
+[2026-07-11 12:56:38] INFO [__main__:67] - Validation report saved to: data/validation_reports/latest_validation_report.txt
+[2026-07-11 14:27:25] INFO [__main__:44] - Starting production feature engineering pipeline...
+[2026-07-11 14:47:35] INFO [__main__:44] - Starting production feature engineering pipeline...
+[2026-07-11 14:53:49] INFO [__main__:44] - Starting production feature engineering pipeline...
+[2026-07-11 14:53:49] INFO [__main__:31] - Generating time-series lags dynamically for steps: [1, 2, 3, 4]
+[2026-07-11 14:53:49] INFO [__main__:39] - Clipped 4 rows containing empty lag slots.
+[2026-07-11 14:53:50] INFO [__main__:50] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-22 15:15:08] INFO [__main__:80] - Starting production feature engineering pipeline...
+[2026-07-22 15:15:08] INFO [__main__:51] - Found 178 outliers in 'stock_price'. Clipping to range [94.40, 505.68]
+[2026-07-22 15:15:08] INFO [__main__:65] - Generating time-series lags dynamically for steps: [1, 2, 3, 4]
+[2026-07-22 15:15:08] INFO [__main__:73] - Clipped 4 rows containing empty lag slots.
+[2026-07-22 15:15:09] INFO [__main__:89] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-22 15:23:37] INFO [__main__:27] - Successfully loaded dataset from: data/processed/cleaned_stock_data.csv
+[2026-07-22 15:23:37] INFO [__main__:31] - Starting comprehensive data validation checks...
+[2026-07-22 15:23:37] INFO [__main__:51] - All validation constraints passed successfully.
+[2026-07-22 15:23:37] INFO [__main__:67] - Validation report saved to: data/validation_reports/latest_validation_report.txt
+[2026-07-27 17:57:55] INFO [__main__:91] - Starting production feature engineering pipeline...
+[2026-07-27 17:57:55] INFO [__main__:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-27 17:57:55] INFO [__main__:62] - Found 178 outliers in 'stock_price'. Clipping to range [94.40, 505.68]
+[2026-07-27 17:57:55] INFO [__main__:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-27 17:57:55] INFO [__main__:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-27 17:57:55] INFO [__main__:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-27 17:57:55] INFO [__main__:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-27 18:40:16] INFO [__main__:91] - Evaluating Pure XGBoost
+[2026-07-27 18:40:16] INFO [__main__:102] - XGBoost Test Metrics: {'RMSE': 77.83317898221249, 'MAE': 67.9396463663953, 'R2': -3.1731039003822437}
+[2026-07-27 18:40:16] INFO [__main__:106] - Evaluating Pure Prophet
+[2026-07-27 18:41:09] INFO [__main__:124] - Prophet Test Metrics: {'RMSE': 41.678057051635804, 'MAE': 35.64883174468948, 'R2': -0.19658785208263807}
+[2026-07-27 18:41:09] INFO [__main__:130] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-27 18:42:11] INFO [__main__:149] - Hybrid Model Test Metrics: {'RMSE': 38.068909414801524, 'MAE': 32.10008676888088, 'R2': 0.001678255000359119}
+[2026-07-27 18:42:11] INFO [__main__:232] - Tournament Results (RMSE): {'XGBoost': 77.83317898221249, 'Prophet': 41.678057051635804, 'Prophet_XGBoost_Hybrid': 38.068909414801524}
+[2026-07-27 18:42:11] INFO [__main__:233] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 38.0689
+[2026-07-27 18:42:11] INFO [__main__:155] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-27 18:43:08] INFO [__main__:193] - Final full-dataset champion (Prophet_XGBoost_Hybrid) saved to: models/best_model.pkl
+[2026-07-29 21:40:41] INFO [__main__:78] - Starting data ingestion process workflow...
+[2026-07-29 21:40:41] INFO [__main__:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-29 21:40:49] INFO [__main__:32] - Validating dataset structure...
+[2026-07-29 21:40:49] INFO [__main__:54] - Data successfully validated and structured.....
+[2026-07-29 21:40:49] INFO [__main__:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-29 21:40:50] INFO [__main__:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-29 21:40:50] INFO [__main__:83] - Data ingestion workflow completed successfully.
+[2026-07-29 21:41:13] INFO [__main__:27] - Successfully loaded dataset from: data/processed/cleaned_stock_data.csv
+[2026-07-29 21:41:13] INFO [__main__:31] - Starting comprehensive data validation checks...
+[2026-07-29 21:41:13] INFO [__main__:51] - All validation constraints passed successfully.
+[2026-07-29 21:41:13] INFO [__main__:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-29 21:41:29] INFO [__main__:91] - Starting production feature engineering pipeline...
+[2026-07-29 21:41:29] INFO [__main__:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-29 21:41:29] INFO [__main__:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-29 21:41:29] INFO [__main__:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-29 21:41:29] INFO [__main__:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-29 21:41:30] INFO [__main__:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-29 21:41:30] INFO [__main__:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-29 21:53:14] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-29 21:53:14] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-29 21:53:14] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-29 21:53:22] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-29 21:53:22] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-29 21:53:22] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-29 21:53:23] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-29 21:53:23] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-29 21:53:23] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-29 21:53:23] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-29 21:53:23] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-29 21:53:23] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-29 21:53:23] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-29 21:53:23] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-29 21:53:23] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-29 21:53:23] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-29 21:53:23] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-29 21:53:23] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-29 21:53:26] INFO [src.models.train_model:91] - Evaluating Pure XGBoost
+[2026-07-29 21:53:26] INFO [src.models.train_model:102] - XGBoost Test Metrics: {'RMSE': 77.94671406885941, 'MAE': 68.05456795684408, 'R2': -3.1776433294605724}
+[2026-07-29 21:53:26] INFO [src.models.train_model:106] - Evaluating Pure Prophet
+[2026-07-29 21:54:08] INFO [src.models.train_model:124] - Prophet Test Metrics: {'RMSE': 41.386817248127244, 'MAE': 35.403457844046066, 'R2': -0.17776811859175523}
+[2026-07-29 21:54:08] INFO [src.models.train_model:130] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-29 21:54:58] INFO [src.models.train_model:149] - Hybrid Model Test Metrics: {'RMSE': 38.002273173773894, 'MAE': 32.07502313228454, 'R2': 0.006987109030429317}
+[2026-07-29 21:54:58] INFO [src.models.train_model:232] - Tournament Results (RMSE): {'XGBoost': 77.94671406885941, 'Prophet': 41.386817248127244, 'Prophet_XGBoost_Hybrid': 38.002273173773894}
+[2026-07-29 21:54:58] INFO [src.models.train_model:233] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 38.0023
+[2026-07-29 21:54:58] INFO [src.models.train_model:155] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-29 21:55:36] INFO [src.models.train_model:193] - Final full-dataset champion (Prophet_XGBoost_Hybrid) saved to: models/best_model.pkl
+[2026-07-29 21:55:36] INFO [__main__:34] - Training pipeline completed successfully.
+[2026-07-29 22:00:25] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-29 22:00:25] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-29 22:00:25] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-29 22:00:33] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-29 22:00:33] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-29 22:00:33] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-29 22:00:33] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-29 22:00:33] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-29 22:00:33] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-29 22:00:33] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-29 22:00:33] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-29 22:00:33] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-29 22:00:34] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-29 22:00:34] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-29 22:00:34] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-29 22:00:34] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-29 22:00:34] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-29 22:00:34] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-29 22:00:36] INFO [src.models.train_model:91] - Evaluating Pure XGBoost
+[2026-07-29 22:00:37] INFO [src.models.train_model:102] - XGBoost Test Metrics: {'RMSE': 77.94671406885941, 'MAE': 68.05456795684408, 'R2': -3.1776433294605724}
+[2026-07-29 22:00:37] INFO [src.models.train_model:106] - Evaluating Pure Prophet
+[2026-07-29 22:01:18] INFO [src.models.train_model:124] - Prophet Test Metrics: {'RMSE': 41.386817248127244, 'MAE': 35.403457844046066, 'R2': -0.17776811859175523}
+[2026-07-29 22:01:18] INFO [src.models.train_model:130] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-29 22:02:02] INFO [src.models.train_model:149] - Hybrid Model Test Metrics: {'RMSE': 38.002273173773894, 'MAE': 32.07502313228454, 'R2': 0.006987109030429317}
+[2026-07-29 22:02:02] INFO [src.models.train_model:232] - Tournament Results (RMSE): {'XGBoost': 77.94671406885941, 'Prophet': 41.386817248127244, 'Prophet_XGBoost_Hybrid': 38.002273173773894}
+[2026-07-29 22:02:02] INFO [src.models.train_model:233] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 38.0023
+[2026-07-29 22:02:02] INFO [src.models.train_model:155] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-29 22:02:39] INFO [src.models.train_model:193] - Final full-dataset champion (Prophet_XGBoost_Hybrid) saved to: models/best_model.pkl
+[2026-07-29 22:02:39] INFO [__main__:34] - Training pipeline completed successfully.
+[2026-07-29 22:10:19] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-29 22:10:19] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-29 22:10:19] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-29 22:10:30] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-29 22:10:30] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-29 22:10:30] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-29 22:10:30] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-29 22:10:30] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-29 22:10:30] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-29 22:10:30] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-29 22:10:30] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-29 22:10:30] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-29 22:10:31] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-29 22:10:31] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-29 22:10:31] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-29 22:10:31] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-29 22:10:31] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-29 22:10:31] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-29 22:10:34] INFO [src.models.train_model:91] - Evaluating Pure XGBoost
+[2026-07-29 22:10:35] INFO [src.models.train_model:102] - XGBoost Test Metrics: {'RMSE': 77.94671406885941, 'MAE': 68.05456795684408, 'R2': -3.1776433294605724}
+[2026-07-29 22:10:35] INFO [src.models.train_model:106] - Evaluating Pure Prophet
+[2026-07-29 22:11:15] INFO [src.models.train_model:124] - Prophet Test Metrics: {'RMSE': 41.386817248127244, 'MAE': 35.403457844046066, 'R2': -0.17776811859175523}
+[2026-07-29 22:11:15] INFO [src.models.train_model:130] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-29 22:12:02] INFO [src.models.train_model:149] - Hybrid Model Test Metrics: {'RMSE': 38.002273173773894, 'MAE': 32.07502313228454, 'R2': 0.006987109030429317}
+[2026-07-29 22:12:02] INFO [src.models.train_model:232] - Tournament Results (RMSE): {'XGBoost': 77.94671406885941, 'Prophet': 41.386817248127244, 'Prophet_XGBoost_Hybrid': 38.002273173773894}
+[2026-07-29 22:12:02] INFO [src.models.train_model:233] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 38.0023
+[2026-07-29 22:12:02] INFO [src.models.train_model:155] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-29 22:12:42] INFO [src.models.train_model:193] - Final full-dataset champion (Prophet_XGBoost_Hybrid) saved to: models/best_model.pkl
+[2026-07-29 22:12:42] INFO [__main__:34] - Training pipeline completed successfully.
+[2026-07-29 22:30:43] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-29 22:30:43] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-29 22:30:43] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-29 22:30:50] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-29 22:30:50] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-29 22:30:50] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-29 22:30:51] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-29 22:30:51] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-29 22:30:51] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-29 22:30:51] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-29 22:30:51] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-29 22:30:51] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-29 22:30:51] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-29 22:30:51] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-29 22:30:51] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-29 22:30:51] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-29 22:30:51] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-29 22:30:51] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-29 22:42:01] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-29 22:42:01] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-29 22:42:01] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-29 22:42:09] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-29 22:42:09] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-29 22:42:09] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-29 22:42:10] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-29 22:42:10] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-29 22:42:10] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-29 22:42:10] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-29 22:42:10] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-29 22:42:10] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-29 22:42:10] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-29 22:42:10] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-29 22:42:10] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-29 22:42:10] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-29 22:42:10] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-29 22:42:10] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-29 22:42:13] INFO [src.models.train_model:91] - Evaluating Pure XGBoost
+[2026-07-29 22:42:13] INFO [src.models.train_model:102] - XGBoost Test Metrics: {'RMSE': 77.94671406885941, 'MAE': 68.05456795684408, 'R2': -3.1776433294605724}
+[2026-07-29 22:42:13] INFO [src.models.train_model:106] - Evaluating Pure Prophet
+[2026-07-29 22:42:54] INFO [src.models.train_model:124] - Prophet Test Metrics: {'RMSE': 41.386817248127244, 'MAE': 35.403457844046066, 'R2': -0.17776811859175523}
+[2026-07-29 22:42:54] INFO [src.models.train_model:130] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-29 22:43:34] INFO [src.models.train_model:149] - Hybrid Model Test Metrics: {'RMSE': 38.002273173773894, 'MAE': 32.07502313228454, 'R2': 0.006987109030429317}
+[2026-07-29 22:43:34] INFO [src.models.train_model:232] - Tournament Results (RMSE): {'XGBoost': 77.94671406885941, 'Prophet': 41.386817248127244, 'Prophet_XGBoost_Hybrid': 38.002273173773894}
+[2026-07-29 22:43:34] INFO [src.models.train_model:233] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 38.0023
+[2026-07-29 22:43:34] INFO [src.models.train_model:155] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-29 22:44:07] INFO [src.models.train_model:193] - Final full-dataset champion (Prophet_XGBoost_Hybrid) saved to: models/best_model.pkl
+[2026-07-29 22:44:07] INFO [__main__:34] - Training pipeline completed successfully.
+[2026-07-29 22:52:53] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-29 22:52:53] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-29 22:52:53] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-29 22:53:01] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-29 22:53:01] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-29 22:53:01] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-29 22:53:01] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-29 22:53:01] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-29 22:53:01] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-29 22:53:01] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-29 22:53:01] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-29 22:53:01] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-29 22:53:01] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-29 22:53:01] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-29 22:53:01] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-29 22:53:01] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-29 22:53:02] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-29 22:53:02] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-29 22:53:04] INFO [src.models.train_model:91] - Evaluating Pure XGBoost
+[2026-07-29 22:53:05] INFO [src.models.train_model:102] - XGBoost Test Metrics: {'RMSE': 77.94671406885941, 'MAE': 68.05456795684408, 'R2': -3.1776433294605724}
+[2026-07-29 22:53:05] INFO [src.models.train_model:106] - Evaluating Pure Prophet
+[2026-07-29 22:53:40] INFO [src.models.train_model:124] - Prophet Test Metrics: {'RMSE': 41.386817248127244, 'MAE': 35.403457844046066, 'R2': -0.17776811859175523}
+[2026-07-29 22:53:40] INFO [src.models.train_model:130] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-29 22:54:31] INFO [src.models.train_model:149] - Hybrid Model Test Metrics: {'RMSE': 38.002273173773894, 'MAE': 32.07502313228454, 'R2': 0.006987109030429317}
+[2026-07-29 22:54:31] INFO [src.models.train_model:232] - Tournament Results (RMSE): {'XGBoost': 77.94671406885941, 'Prophet': 41.386817248127244, 'Prophet_XGBoost_Hybrid': 38.002273173773894}
+[2026-07-29 22:54:31] INFO [src.models.train_model:233] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 38.0023
+[2026-07-29 22:54:31] INFO [src.models.train_model:155] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-30 00:08:02] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-30 00:08:02] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-30 00:08:02] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 00:08:27] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-30 00:08:27] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-30 00:08:27] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 00:08:35] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 00:08:35] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 00:08:35] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-30 00:08:35] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 00:08:35] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-30 00:08:35] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 00:08:35] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-30 00:08:35] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 00:08:35] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-30 00:08:35] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-30 00:08:35] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-30 00:08:35] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-30 00:08:35] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-30 00:08:35] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-30 00:08:35] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-30 00:08:38] INFO [src.models.train_model:97] - Evaluating Pure XGBoost
+[2026-07-30 00:08:39] INFO [src.models.train_model:108] - XGBoost Test Metrics: {'RMSE': 77.94671406885941, 'MAE': 68.05456795684408, 'R2': -3.1776433294605724}
+[2026-07-30 00:08:39] INFO [src.models.train_model:112] - Evaluating Pure Prophet
+[2026-07-30 00:09:33] INFO [src.models.train_model:133] - Prophet Test Metrics: {'RMSE': 41.36921512475597, 'MAE': 35.3946144036434, 'R2': -0.17676650442894437}
+[2026-07-30 00:09:33] INFO [src.models.train_model:139] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-30 00:10:32] INFO [src.models.train_model:158] - Hybrid Model Test Metrics: {'RMSE': 37.98833884490066, 'MAE': 32.0679742718695, 'R2': 0.00771519344410998}
+[2026-07-30 00:10:32] INFO [src.models.train_model:245] - Tournament Results (RMSE): {'XGBoost': 77.94671406885941, 'Prophet': 41.36921512475597, 'Prophet_XGBoost_Hybrid': 37.98833884490066}
+[2026-07-30 00:10:32] INFO [src.models.train_model:246] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 37.9883
+[2026-07-30 00:10:32] INFO [src.models.train_model:164] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-30 00:11:19] INFO [src.models.train_model:206] - Final full-dataset champion (Prophet_XGBoost_Hybrid) saved to: models/best_model.pkl
+[2026-07-30 00:11:19] INFO [__main__:34] - Training pipeline completed successfully.
+[2026-07-30 00:15:53] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-30 00:15:53] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-30 00:15:53] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 00:16:01] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 00:16:01] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 00:16:01] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-30 00:16:01] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 00:16:01] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-30 00:16:01] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 00:16:01] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-30 00:16:01] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 00:16:01] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-30 00:16:01] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-30 00:16:01] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-30 00:16:01] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-30 00:16:01] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-30 00:16:02] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-30 00:16:02] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-30 00:16:04] INFO [src.models.train_model:97] - Evaluating Pure XGBoost
+[2026-07-30 00:16:05] INFO [src.models.train_model:108] - XGBoost Test Metrics: {'RMSE': 77.94671406885941, 'MAE': 68.05456795684408, 'R2': -3.1776433294605724}
+[2026-07-30 00:16:05] INFO [src.models.train_model:112] - Evaluating Pure Prophet
+[2026-07-30 00:17:08] INFO [src.models.train_model:135] - Prophet Test Metrics: {'RMSE': 41.36921512475597, 'MAE': 35.3946144036434, 'R2': -0.17676650442894437}
+[2026-07-30 00:17:08] INFO [src.models.train_model:141] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-30 00:18:39] INFO [src.models.train_model:160] - Hybrid Model Test Metrics: {'RMSE': 37.98833884490066, 'MAE': 32.0679742718695, 'R2': 0.00771519344410998}
+[2026-07-30 00:18:39] INFO [src.models.train_model:248] - Tournament Results (RMSE): {'XGBoost': 77.94671406885941, 'Prophet': 41.36921512475597, 'Prophet_XGBoost_Hybrid': 37.98833884490066}
+[2026-07-30 00:18:39] INFO [src.models.train_model:249] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 37.9883
+[2026-07-30 00:18:39] INFO [src.models.train_model:166] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-30 00:53:49] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-30 00:53:49] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-30 00:53:49] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 00:55:15] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-30 00:55:15] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-30 00:55:15] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 00:55:22] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 00:55:22] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 00:55:22] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-30 00:55:23] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 00:55:23] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-30 00:55:23] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 00:55:23] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-30 00:55:23] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 00:55:23] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-30 00:55:23] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-30 00:55:23] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-30 00:55:23] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-30 00:55:23] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-30 00:55:23] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-30 00:55:23] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-30 00:55:26] INFO [src.models.train_model:98] - Evaluating Pure XGBoost
+[2026-07-30 00:55:27] INFO [src.models.train_model:109] - XGBoost Test Metrics: {'RMSE': 78.10747134776271, 'MAE': 68.23551673295178, 'R2': -3.1948930396471864}
+[2026-07-30 00:55:27] INFO [src.models.train_model:113] - Evaluating Pure Prophet
+[2026-07-30 00:56:15] INFO [src.models.train_model:136] - Prophet Test Metrics: {'RMSE': 41.48516640109676, 'MAE': 35.501427944396795, 'R2': -0.18337232462990727}
+[2026-07-30 00:56:15] INFO [src.models.train_model:142] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-30 00:57:14] INFO [src.models.train_model:161] - Hybrid Model Test Metrics: {'RMSE': 38.18122638465627, 'MAE': 32.2462808169663, 'R2': -0.002387132715877094}
+[2026-07-30 00:57:14] INFO [src.models.train_model:248] - Tournament Results (RMSE): {'XGBoost': 78.10747134776271, 'Prophet': 41.48516640109676, 'Prophet_XGBoost_Hybrid': 38.18122638465627}
+[2026-07-30 00:57:14] INFO [src.models.train_model:249] - CHAMPION: Prophet_XGBoost_Hybrid with RMSE: 38.1812
+[2026-07-30 00:57:14] INFO [src.models.train_model:167] - Retraining Champion (Prophet_XGBoost_Hybrid) on 100% Full Dataset
+[2026-07-30 00:58:02] INFO [src.models.train_model:210] - Final full-dataset champion (Prophet_XGBoost_Hybrid) saved to: models/best_model.pkl
+[2026-07-30 00:58:02] INFO [__main__:34] - Training pipeline completed successfully.
+[2026-07-30 01:00:57] INFO [src.models.train_model:113] - Evaluating Pure Prophet
+[2026-07-30 01:02:01] INFO [src.models.train_model:136] - Prophet Test Metrics: {'RMSE': 41.36921512475597, 'MAE': 35.3946144036434, 'R2': -0.17676650442894437}
+[2026-07-30 01:06:23] INFO [src.models.train_model:113] - Evaluating Pure Prophet
+[2026-07-30 01:07:27] INFO [src.models.train_model:137] - Prophet Test Metrics: {'RMSE': 41.36921512475597, 'MAE': 35.3946144036434, 'R2': -0.17676650442894437}
+[2026-07-30 01:08:04] INFO [src.models.train_model:113] - Evaluating Pure Prophet
+[2026-07-30 01:09:06] INFO [src.models.train_model:137] - Prophet Test Metrics: {'RMSE': 41.36921512475597, 'MAE': 35.3946144036434, 'R2': -3.2737599763375815}
+[2026-07-30 01:12:36] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-30 01:12:36] INFO [src.data.ingest:78] - Starting data ingestion process workflow...
+[2026-07-30 01:12:36] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 01:12:43] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 01:12:43] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 01:12:43] INFO [src.data.ingest:60] - Detected 33 missing values. Applying forward-fill and backward-fill across the cleaned dataset.
+[2026-07-30 01:12:44] INFO [src.data.ingest:74] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 01:12:44] INFO [src.data.ingest:83] - Data ingestion workflow completed successfully.
+[2026-07-30 01:12:44] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 01:12:44] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-30 01:12:44] INFO [src.data.validate:67] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 01:12:44] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-30 01:12:44] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-30 01:12:44] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-30 01:12:44] INFO [src.features.build_features:75] - Generating lags for 'nasdaq_index' across steps: [1, 2, 3, 4]
+[2026-07-30 01:12:44] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-30 01:12:44] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-30 01:12:44] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'nasdaq_index_lag_1', 'nasdaq_index_lag_2', 'nasdaq_index_lag_3', 'nasdaq_index_lag_4']
+[2026-07-30 01:12:47] INFO [src.models.train_model:98] - Evaluating Pure XGBoost
+[2026-07-30 01:12:48] INFO [src.models.train_model:109] - XGBoost Test Metrics: {'RMSE': 78.10747134776271, 'MAE': 68.23551673295178, 'R2': 0.0}
+[2026-07-30 01:12:48] INFO [src.models.train_model:113] - Evaluating Pure Prophet
+[2026-07-30 01:13:39] INFO [src.models.train_model:137] - Prophet Test Metrics: {'RMSE': 41.36921512475597, 'MAE': 35.3946144036434, 'R2': -3.2737599763375815}
+[2026-07-30 01:13:39] INFO [src.models.train_model:148] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-30 01:42:42] INFO [__main__:27] - Starting end-to-end training pipeline...
+[2026-07-30 01:42:42] INFO [src.data.ingest:81] - Starting data ingestion process workflow...
+[2026-07-30 01:42:42] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 01:42:50] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 01:42:50] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 01:42:50] INFO [src.data.ingest:60] - Detected 33 missing values. Applying notebook-style filling for the target and predictor columns.
+[2026-07-30 01:42:50] WARNING [src.data.ingest:69] - 11 missing values remain after filling.
+[2026-07-30 01:42:50] INFO [src.data.ingest:77] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 01:42:50] INFO [src.data.ingest:86] - Data ingestion workflow completed successfully.
+[2026-07-30 01:42:50] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 01:42:50] ERROR [src.data.validate:54] - Data Contract Breach Detected! Listing violations:
+[2026-07-30 01:42:50] ERROR [src.data.validate:56] -   - Constraint Violation: Column 'sp500_index' contains 3 missing values.
+[2026-07-30 01:42:50] ERROR [src.data.validate:56] -   - Constraint Violation: Column 'inflation_rate' contains 4 missing values.
+[2026-07-30 01:42:50] ERROR [src.data.validate:56] -   - Constraint Violation: Column 'unemployment_rate' contains 4 missing values.
+[2026-07-30 01:42:50] INFO [src.data.validate:72] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 01:45:33] INFO [__main__:28] - Starting end-to-end training pipeline...
+[2026-07-30 01:45:33] INFO [src.data.ingest:81] - Starting data ingestion process workflow...
+[2026-07-30 01:45:33] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 01:47:59] INFO [__main__:28] - Starting end-to-end training pipeline...
+[2026-07-30 01:47:59] INFO [src.data.ingest:81] - Starting data ingestion process workflow...
+[2026-07-30 01:47:59] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 01:48:06] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 01:48:06] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 01:48:06] INFO [src.data.ingest:60] - Detected 33 missing values. Applying notebook-style filling for the target and predictor columns.
+[2026-07-30 01:48:06] WARNING [src.data.ingest:69] - 11 missing values remain after filling.
+[2026-07-30 01:48:07] INFO [src.data.ingest:77] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 01:48:07] INFO [src.data.ingest:86] - Data ingestion workflow completed successfully.
+[2026-07-30 01:48:07] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 01:48:07] ERROR [src.data.validate:54] - Data Contract Breach Detected! Listing violations:
+[2026-07-30 01:48:07] ERROR [src.data.validate:56] -   - Constraint Violation: Column 'sp500_index' contains 3 missing values.
+[2026-07-30 01:48:07] ERROR [src.data.validate:56] -   - Constraint Violation: Column 'inflation_rate' contains 4 missing values.
+[2026-07-30 01:48:07] ERROR [src.data.validate:56] -   - Constraint Violation: Column 'unemployment_rate' contains 4 missing values.
+[2026-07-30 01:48:07] INFO [src.data.validate:72] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 01:48:50] INFO [__main__:28] - Starting end-to-end training pipeline...
+[2026-07-30 01:48:50] INFO [src.data.ingest:92] - Starting data ingestion process workflow...
+[2026-07-30 01:48:50] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 01:48:58] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 01:48:58] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 01:48:58] INFO [src.data.ingest:60] - Detected 33 missing values. Applying notebook-style filling for all numeric contract columns.
+[2026-07-30 01:48:58] INFO [src.data.ingest:88] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 01:48:58] INFO [src.data.ingest:97] - Data ingestion workflow completed successfully.
+[2026-07-30 01:48:58] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 01:48:58] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-30 01:48:58] INFO [src.data.validate:72] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 01:48:58] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-30 01:48:59] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-30 01:48:59] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-30 01:48:59] INFO [src.features.build_features:75] - Generating target-based lags for 'stock_price' across steps: [1, 2, 3, 4]
+[2026-07-30 01:48:59] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-30 01:48:59] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-30 01:48:59] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'lag_1', 'lag_2', 'lag_3', 'lag_4']
+[2026-07-30 01:48:59] INFO [src.models.train_model:104] - Evaluating Pure XGBoost
+[2026-07-30 01:49:39] INFO [__main__:28] - Starting end-to-end training pipeline...
+[2026-07-30 01:49:39] INFO [src.data.ingest:92] - Starting data ingestion process workflow...
+[2026-07-30 01:49:39] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 01:49:47] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 01:49:47] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 01:49:47] INFO [src.data.ingest:60] - Detected 33 missing values. Applying notebook-style filling for all numeric contract columns.
+[2026-07-30 01:49:47] INFO [src.data.ingest:88] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 01:49:47] INFO [src.data.ingest:97] - Data ingestion workflow completed successfully.
+[2026-07-30 01:49:47] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 01:49:47] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-30 01:49:47] INFO [src.data.validate:72] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 01:49:47] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-30 01:49:47] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-30 01:49:47] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-30 01:49:47] INFO [src.features.build_features:75] - Generating target-based lags for 'stock_price' across steps: [1, 2, 3, 4]
+[2026-07-30 01:49:47] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-30 01:49:48] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-30 01:49:48] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'lag_1', 'lag_2', 'lag_3', 'lag_4']
+[2026-07-30 01:49:48] INFO [src.models.train_model:105] - Evaluating Pure XGBoost
+[2026-07-30 01:49:48] INFO [src.models.train_model:117] - XGBoost Test Metrics: {'RMSE': 69.2483465701781, 'MAE': 58.47701803634048, 'R2': -1597.4132819355427}
+[2026-07-30 01:49:48] INFO [src.models.train_model:121] - Evaluating Pure Prophet
+[2026-07-30 01:50:05] INFO [src.models.train_model:146] - Prophet Test Metrics: {'RMSE': 6.886435696577304, 'MAE': 4.790867147697146, 'R2': 0.9658206804549596}
+[2026-07-30 01:50:05] INFO [src.models.train_model:157] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-30 01:50:36] INFO [__main__:28] - Starting end-to-end training pipeline...
+[2026-07-30 01:50:36] INFO [src.data.ingest:92] - Starting data ingestion process workflow...
+[2026-07-30 01:50:36] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 01:50:44] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 01:50:44] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 01:50:44] INFO [src.data.ingest:60] - Detected 33 missing values. Applying notebook-style filling for all numeric contract columns.
+[2026-07-30 01:50:44] INFO [src.data.ingest:88] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 01:50:44] INFO [src.data.ingest:97] - Data ingestion workflow completed successfully.
+[2026-07-30 01:50:44] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 01:50:44] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-30 01:50:44] INFO [src.data.validate:72] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 01:50:44] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-30 01:50:44] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-30 01:50:44] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-30 01:50:44] INFO [src.features.build_features:75] - Generating target-based lags for 'stock_price' across steps: [1, 2, 3, 4]
+[2026-07-30 01:50:44] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-30 01:50:45] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-30 01:50:45] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'lag_1', 'lag_2', 'lag_3', 'lag_4']
+[2026-07-30 01:50:45] INFO [src.models.train_model:115] - Evaluating Pure XGBoost
+[2026-07-30 01:50:45] INFO [src.models.train_model:127] - XGBoost Test Metrics: {'RMSE': 69.2483465701781, 'MAE': 58.47701803634048, 'R2': -1597.4132819355427}
+[2026-07-30 01:50:45] INFO [src.models.train_model:131] - Evaluating Pure Prophet
+[2026-07-30 01:51:02] INFO [src.models.train_model:156] - Prophet Test Metrics: {'RMSE': 6.886435696577304, 'MAE': 4.790867147697146, 'R2': 0.9658206804549596}
+[2026-07-30 01:51:02] INFO [src.models.train_model:167] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-30 01:51:32] INFO [__main__:28] - Starting end-to-end training pipeline...
+[2026-07-30 01:51:32] INFO [src.data.ingest:92] - Starting data ingestion process workflow...
+[2026-07-30 01:51:32] INFO [src.data.ingest:27] - Successfully located raw data file at: data/raw/Apples_stock price dataset.xlsx
+[2026-07-30 01:51:46] INFO [src.data.ingest:32] - Validating dataset structure...
+[2026-07-30 01:51:46] INFO [src.data.ingest:54] - Data successfully validated and structured.....
+[2026-07-30 01:51:46] INFO [src.data.ingest:60] - Detected 33 missing values. Applying notebook-style filling for all numeric contract columns.
+[2026-07-30 01:51:47] INFO [src.data.ingest:88] - Standardized baseline data successfully saved to: data/processed/cleaned_stock_data.csv
+[2026-07-30 01:51:47] INFO [src.data.ingest:97] - Data ingestion workflow completed successfully.
+[2026-07-30 01:51:47] INFO [src.data.validate:31] - Starting comprehensive data validation checks...
+[2026-07-30 01:51:47] INFO [src.data.validate:51] - All validation constraints passed successfully.
+[2026-07-30 01:51:47] INFO [src.data.validate:72] - Validation report saved to: data/validation_reports\latest_validation_report.txt
+[2026-07-30 01:51:47] INFO [src.features.build_features:91] - Starting production feature engineering pipeline...
+[2026-07-30 01:51:47] INFO [src.features.build_features:44] - Retaining core columns: ['timestamp', 'stock_price', 'nasdaq_index']
+[2026-07-30 01:51:47] INFO [src.features.build_features:62] - Found 77 outliers in 'stock_price'. Clipping to range [94.50, 505.67]
+[2026-07-30 01:51:47] INFO [src.features.build_features:75] - Generating target-based lags for 'stock_price' across steps: [1, 2, 3, 4]
+[2026-07-30 01:51:47] INFO [src.features.build_features:85] - Clipped 4 rows containing empty lag slots.
+[2026-07-30 01:51:47] INFO [src.features.build_features:103] - Feature engineering successful. Matrix saved to: data/processed/engineered_features.csv
+[2026-07-30 01:51:47] INFO [src.features.build_features:106] - Final feature set columns: ['timestamp', 'stock_price', 'nasdaq_index', 'lag_1', 'lag_2', 'lag_3', 'lag_4']
+[2026-07-30 01:51:50] INFO [src.models.train_model:115] - Evaluating Pure XGBoost
+[2026-07-30 01:51:51] INFO [src.models.train_model:127] - XGBoost Test Metrics: {'RMSE': 69.32610350144269, 'MAE': 58.5681791184102, 'R2': -1569.5099236138144}
+[2026-07-30 01:51:51] INFO [src.models.train_model:131] - Evaluating Pure Prophet
+[2026-07-30 01:52:08] INFO [src.models.train_model:156] - Prophet Test Metrics: {'RMSE': 6.886435696577304, 'MAE': 4.790867147697146, 'R2': 0.9658206804549596}
+[2026-07-30 01:52:08] INFO [src.models.train_model:167] - Evaluating Prophet + XGBoost Hybrid
+[2026-07-30 01:52:29] INFO [src.models.train_model:187] - Hybrid Model Test Metrics: {'RMSE': 10.412193352596862, 'MAE': 8.44545753540539, 'R2': 0.917163912368897}
+[2026-07-30 01:52:29] INFO [src.models.train_model:289] - Tournament Results (RMSE): {'XGBoost': 69.32610350144269, 'Prophet': 6.886435696577304, 'Prophet_XGBoost_Hybrid': 10.412193352596862}
+[2026-07-30 01:52:29] INFO [src.models.train_model:290] - CHAMPION: Prophet with RMSE: 6.8864
+[2026-07-30 01:52:29] INFO [src.models.train_model:193] - Retraining Champion (Prophet) on 100% Full Dataset
+[2026-07-30 01:53:10] INFO [src.models.train_model:239] - Final full-dataset champion (Prophet) saved to: models/best_model.pkl
+[2026-07-30 01:53:10] INFO [__main__:35] - Training pipeline completed successfully.
