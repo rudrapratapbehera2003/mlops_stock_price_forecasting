@@ -1,0 +1,6 @@
+outs:
+- md5: acacea20cad4d46d1d821b92e2101096.dir
+  size: 56421
+  nfiles: 1
+  hash: md5
+  path: artifacts
