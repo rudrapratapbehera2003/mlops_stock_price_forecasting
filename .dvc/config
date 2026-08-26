@@ -1,4 +1,4 @@
 [core]
     remote = origin
 ['remote "origin"']
-    url = https://dagshub.com/rpbehera167/mlops_stock_price_forecasting.mlflow
+    url = https://dagshub.com/rpbehera167/mlops_stock_price_forecasting.dvc
